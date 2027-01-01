@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/doto";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme inline {
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --font-dot: "Doto Variable", "JetBrains Mono Variable", monospace;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-red: var(--red);
+}
+
+:root {
+  --bg: #000;
+  --fg: #f2f2f2;
+  --muted: #929292;
+  --line: #2a2a2a;
+  --card: #0e0e0e;
+  --soft: #1d1d1d;
+  --red: #d71921;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ececea;
+  --fg: #0a0a0a;
+  --muted: #5e5e5e;
+  --line: #d0d0cc;
+  --card: #fafaf8;
+  --soft: #e6e6e2;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+.dots {
+  background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+@layer components {
+  .card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 28px;
+    padding: 1.5rem;
+  }
+  .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .pill {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .pill:hover {
+    border-color: var(--fg);
+  }
+  .pill-on {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .pill-red {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+}
+
+.blink {
+  animation: blink 1.4s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .blink {
+    animation: none;
+  }
+}
